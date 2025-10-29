@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>粉色爱心照片集</title>
+    <style>
+        /* 基础样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* 粉色爱心背景 */
+        body {
+            background-color: #ffd6e0; /* 浅粉红色背景 */
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* 爱心装饰（固定位置悬浮） */
+        .heart {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: #ff6b9e; /* 深粉色爱心 */
+            transform: rotate(45deg);
+            opacity: 0.6;
+            z-index: 0;
+        }
+
+        /* 照片容器（自动排列） */
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); /* 自动适应屏幕，最小250px一列 */
+            gap: 20px; /* 照片间距 */
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1; /* 确保照片在爱心之上 */
+        }
+
+        /* 照片卡片样式 */
+        .photo-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .photo-card:hover {
+            transform: translateY(-5px); /*  hover时轻微上浮 */
+        }
+
+        /* 照片样式（保持比例） */
+        .photo-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover; /* 保持照片比例，裁剪多余部分 */
+            display: block;
+        }
+
+        /* 照片描述文字 */
+        .photo-desc {
+            padding: 15px;
+            font-family: "Microsoft YaHei", sans-serif;
+            color: #333;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        /* 标题样式 */
+        .gallery-title {
+            text-align: center;
+            font-family: "Microsoft YaHei", sans-serif;
+            color: #ff4777;
+            margin-bottom: 30px;
+            font-size: 28px;
+            position: relative;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+    <h1 class="gallery-title">我的粉色回忆照片集</h1>
+
+    <!-- 照片容器（自动排列） -->
+    <div class="photo-gallery">
+        <!-- 照片1 -->
+        <div class="photo-card">
+<a href="https://ibb.co/YBmr4KW8" target="_blank"><img src="https://i.ibb.co/LdmGDqP6/mmexport1715608432351.jpg"  class="photo-img" border="0"></a>
+            <p class="photo-desc">2024.01 小韦比心时</p>
+        </div>
+        <!-- 照片2 -->
+        <div class="photo-card">
+<a href="https://ibb.co/KxyZZLxz"><img src="https://i.ibb.co/MkNTTGk5/mmexport1755144595791.jpg" alt="mmexport1755144595791" border="0"class="photo-img" style="width: 100%; height: auto;"></a>     
+       <p class="photo-desc">2024.03 小韦的自拍</p>
+        </div>
+        <!-- 照片3 -->
+        <div class="photo-card"><a href="https://ibb.co/v6n7YNhn"><img src="https://i.ibb.co/Tx3VLQ13/mmexport1755144601622.jpg" alt="mmexport1755144601622" border="0"class="photo-img" style="width: 100%; height: auto;"></a>           <p class="photo-desc">2024.05 小韦校园与同学</p>
+        </div>
+        <!-- 照片4 -->
+        <div class="photo-card">
+            <a href="https://ibb.co/1DqS3x1"><img src="https://i.ibb.co/rC6WgJY/mmexport1757384371517.jpg" alt="mmexport1757384371517" border="0" class="photo-img" style="width: 100%; height: auto;"></a>
+            <p class="photo-desc">2024.04 小韦穿汉服时</p>
+        </div>
+        <!-- 可自行添加更多照片卡片 -->
+    </div>
+
+    <script>
+        // 生成随机爱心装饰
+        function createHearts() {
+            const body = document.body;
+            const heartCount = 30; // 爱心数量
+
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                
+                // 随机位置（避免超出屏幕）
+                const left = Math.random() * (window.innerWidth - 40) + 10 + 'px';
+                const top = Math.random() * (document.body.scrollHeight - 40) + 10 + 'px';
+                
+                // 随机大小（10-30px）
+                const size = Math.random() * 20 + 10 + 'px';
+                
+                // 随机透明度（0.3-0.8）
+                const opacity = Math.random() * 0.5 + 0.3;
+                
+                // 应用样式
+                heart.style.left = left;
+                heart.style.top = top;
+                heart.style.width = size;
+                heart.style.height = size;
+                heart.style.opacity = opacity;
+                
+                body.appendChild(heart);
+            }
+        }
+
+        // 页面加载完成后生成爱心
+        window.onload = createHearts;
+    </script>
+</body>
+</html>
